@@ -37,7 +37,7 @@ export default function Simulator() {
   const totalSteps = result?.steps?.length || 0
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-20)' }}>
+    <div className="simulator-page">
       <header>
         <h1>Simulasi Manajemen Memori</h1>
         <p style={{ marginTop: 'var(--space-4)', color: 'var(--color-text-muted)' }}>
@@ -47,7 +47,7 @@ export default function Simulator() {
 
       <div className="simulator-layout">
         {/* Panel Kiri: Form Input Parameter */}
-        <aside>
+        <aside className="simulator-sidebar">
           <Card title="Parameter Simulasi" description="Konfigurasikan reference string, jumlah frame, dan algoritma.">
             <form onSubmit={handleSubmit} className="simulator-form" noValidate>
               <Field
@@ -200,11 +200,11 @@ export default function Simulator() {
               </div>
 
               {/* Mode Tampilan Tabel (Per Langkah vs Semua) */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: 'var(--font-size-12)', color: 'var(--color-text-muted)' }}>
+              <div className="simulator-table-toolbar">
+                <span className="simulator-keyboard-hint">
                   Navigasi keyboard: [Panah Kiri] Mundur | [Panah Kanan] Maju | [Spasi] Putar/Jeda
                 </span>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-8)', fontSize: 'var(--font-size-12)', cursor: 'pointer' }}>
+                <label className="simulator-limit-toggle">
                   <input
                     type="checkbox"
                     checked={limitToCurrentStep}

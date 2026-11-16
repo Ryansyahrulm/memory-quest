@@ -4,6 +4,9 @@
   border-radius: var(--radius);
   padding: var(--space-16);
   box-shadow: var(--shadow-sm);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .card-header {
@@ -26,4 +29,7 @@
 
 .card-body {
   font-size: var(--font-size-14);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
