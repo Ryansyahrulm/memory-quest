@@ -1,10 +1,9 @@
 import { useState, useMemo } from 'react'
-import { Button, Card, Field, Select, Badge, FrameTable } from '../components'
+import { Button, Field, Select, Badge, FrameTable } from '../components'
 import { simulate as simulateFIFO } from '../algorithms/fifo'
 import { simulate as simulateLRU } from '../algorithms/lru'
 import { simulate as simulateOptimal } from '../algorithms/optimal'
 import { parseReferenceString, PRESET_CLASSIC, PRESET_BELADY } from '../utils/parser'
-import { generateComparisonConclusion } from '../utils/conclusion'
 import './Compare.css'
 
 export default function Compare() {
@@ -13,7 +12,7 @@ export default function Compare() {
   const [inputError, setInputError] = useState(null)
   const [isBeladyMode, setIsBeladyMode] = useState(false)
 
-  // Eksekusi perbandingan ketiga algoritma secara bersamaan
+  // Eksekusi perbandingan ketiga algoritma secara serentak
   const comparisonData = useMemo(() => {
     const { valid, numbers, error } = parseReferenceString(refStringInput)
     if (!valid) {
@@ -30,20 +29,23 @@ export default function Compare() {
     const fifo4 = simulateFIFO(numbers, 4)
 
     const list = [
-      { id: 'Optimal', name: 'Optimal (OPT)', ...optResult },
-      { id: 'LRU', name: 'Least Recently Used (LRU)', ...lruResult },
-      { id: 'FIFO', name: 'First-In, First-Out (FIFO)', ...fifoResult },
+      { id: 'Optimal', name: 'Optimal (OPT)', ...optResult, desc: 'Batas Bawah Teoretis (Upper Bound)' },
+      { id: 'LRU', name: 'Least Recently Used (LRU)', ...lruResult, desc: 'Lokalitas Temporal (Stack Algorithm)' },
+      { id: 'FIFO', name: 'First-In, First-Out (FIFO)', ...fifoResult, desc: 'Antrean Kronologis' },
     ]
 
     // Cari page fault terendah
     const minFault = Math.min(...list.map((item) => item.totalFault))
 
-    // Generator teks kesimpulan perbandingan menggunakan utilitas murni
-    const conclusion = generateComparisonConclusion({
-      FIFO: fifoResult,
-      LRU: lruResult,
-      Optimal: optResult,
-    })
+    // Generator teks kesimpulan otomatis
+    let conclusion = `Pada input ini, algoritma Optimal menghasilkan ${optResult.totalFault} page fault (${optResult.hitRatio}% hit ratio), `
+    if (optResult.totalFault < lruResult.totalFault && lruResult.totalFault < fifoResult.totalFault) {
+      conclusion += `lebih efisien dibandingkan LRU (${lruResult.totalFault} fault) dan FIFO (${fifoResult.totalFault} fault).`
+    } else if (lruResult.totalFault === fifoResult.totalFault) {
+      conclusion += `sementara LRU dan FIFO menghasilkan jumlah fault yang sama (${lruResult.totalFault} fault).`
+    } else {
+      conclusion += `sedangkan LRU menghasilkan ${lruResult.totalFault} fault dan FIFO menghasilkan ${fifoResult.totalFault} fault.`
+    }
 
     return {
       valid: true,
@@ -84,17 +86,22 @@ export default function Compare() {
   }, [comparisonData])
 
   return (
-    <div className="compare-layout">
-      <header>
-        <h1>Bandingkan Algoritma</h1>
-        <p style={{ marginTop: 'var(--space-4)', color: 'var(--color-text-muted)' }}>
-          Komparasi langsung kinerja FIFO, LRU, dan Optimal pada reference string dan kapasitas memori yang sama.
-        </p>
+    <div className="compare-workbench">
+      <header className="page-header">
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-8)' }}>
+          <div>
+            <h1 className="page-title">Komparasi Antar-Algoritma</h1>
+            <p className="page-subtitle">
+              Evaluasi kinerja simultan FIFO, LRU, dan Optimal pada reference string dan kapasitas memori yang sama.
+            </p>
+          </div>
+          <span className="academic-tag">ANALISIS EMPIRIS</span>
+        </div>
       </header>
 
-      {/* Formulir Input Parameter */}
-      <Card className="compare-form-card" title="Parameter Perbandingan">
-        <div className="compare-form-grid">
+      {/* Formulir Input Parameter (Bukan Kartu Raksasa) */}
+      <section className="compare-config-bar" aria-label="Konfigurasi Parameter Komparasi">
+        <div className="compare-inputs-grid">
           <Field
             label="Reference String"
             id="compareRefString"
@@ -104,93 +111,82 @@ export default function Compare() {
               setIsBeladyMode(false)
             }}
             placeholder="Contoh: 7 0 1 2 0 3"
-            hint="Pisahkan angka dengan spasi atau koma"
+            hint="Pisahkan angka dengan spasi atau koma (maks. 30 angka)"
             error={comparisonData.valid ? null : comparisonData.error || inputError}
           />
 
           <Select
-            label="Jumlah Frame"
+            label="Kapasitas Frame"
             id="compareFrameCount"
             value={frameCount}
             onChange={(e) => setFrameCount(Number(e.target.value))}
             options={['1', '2', '3', '4', '5', '6', '7'].map((n) => ({
               value: n,
-              label: `${n} Frame`,
+              label: `${n} Frame Slot`,
             }))}
           />
 
           <div className="compare-preset-buttons">
-            <Button
-              variant="secondary"
-              onClick={handleApplyClassic}
-              aria-label="Terapkan contoh reference string standar"
-            >
-              Contoh Standar
+            <Button variant="secondary" onClick={handleApplyClassic} className="btn-sm">
+              Dataset Standar
             </Button>
-            <Button
-              variant="secondary"
-              onClick={handleApplyBelady}
-              aria-label="Terapkan preset string untuk demonstrasi Anomali Belady pada FIFO"
-            >
-              Coba Anomali Belady
+            <Button variant="secondary" onClick={handleApplyBelady} className="btn-sm">
+              Uji Anomali Belady
             </Button>
           </div>
         </div>
 
-        {/* Informasi Khusus Anomali Belady */}
+        {/* Informasi Khusus Analisis Anomali Belady */}
         {isBeladyMode && comparisonData.valid && (
-          <div className="belady-box" style={{ marginTop: 'var(--space-12)' }}>
-            <strong>Eksperimen Anomali Belady (FIFO):</strong>
-            <p style={{ fontSize: 'var(--font-size-14)' }}>
-              Pada algoritma FIFO dengan string <code>{PRESET_BELADY}</code>:
+          <div className="belady-scientific-box" role="region" aria-label="Analisis Anomali Belady">
+            <span className="belady-title">Eksperimen Anomali Belady pada FIFO:</span>
+            <p className="belady-content">
+              Pada deretan referensi <code>{PRESET_BELADY}</code>:
               <br />
-              • Dengan <strong>3 Frame</strong>: menghasilkan <strong>{comparisonData.belady.fifo3.totalFault} Page Fault</strong>.
+              • Kapasitas <strong>3 Frame</strong> menghasilkan <strong>{comparisonData.belady.fifo3.totalFault} Page Fault</strong>.
               <br />
-              • Dengan <strong>4 Frame</strong>: menghasilkan <strong>{comparisonData.belady.fifo4.totalFault} Page Fault</strong>!
+              • Kapasitas <strong>4 Frame</strong> menghasilkan <strong>{comparisonData.belady.fifo4.totalFault} Page Fault</strong>.
             </p>
-            <p style={{ fontSize: 'var(--font-size-12)', color: 'var(--color-text-muted)' }}>
-              Menambah kapasitas frame dari 3 menjadi 4 justru meningkatkan page fault dari 9 ke 10. Fenomena ini membuktikan bahwa algoritma FIFO tidak memiliki properti stack.
+            <p style={{ fontSize: 'var(--font-size-12)', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
+              <strong>Analisis:</strong> Penambahan kapasitas memori fisik sebesar 33% justru meningkatkan kegagalan halaman (+1 fault). Hal ini membuktikan bahwa FIFO tidak memenuhi properti stack (inclusion property), berbeda dengan LRU dan Optimal.
             </p>
           </div>
         )}
-      </Card>
+      </section>
 
-      {comparisonData.valid ? (
+      {comparisonData.valid && (
         <>
-          {/* 1. Tabel Perbandingan Kinerja */}
-          <Card title="Tabel Perbandingan Kinerja" description="Evaluasi total hit, page fault, dan hit ratio ketiga algoritma.">
-            <div
-              className="compare-table-wrapper"
-              tabIndex={0}
-              role="region"
-              aria-label="Tabel perbandingan performa algoritma (dapat digulir horizontal)"
-            >
-              <table className="compare-table">
+          {/* 1. TABEL KOMPARASI PERFORMA */}
+          <section aria-label="Tabel Evaluasi Kinerja Algoritma">
+            <div className="compare-table-container">
+              <table className="compare-data-table">
                 <thead>
                   <tr>
                     <th scope="col">Algoritma</th>
+                    <th scope="col">Karakteristik Mekanisme</th>
                     <th scope="col">Page Hit</th>
                     <th scope="col">Page Fault</th>
                     <th scope="col">Hit Ratio</th>
-                    <th scope="col">Status</th>
+                    <th scope="col">Evaluasi</th>
                   </tr>
                 </thead>
                 <tbody>
                   {comparisonData.list.map((row) => {
                     const isBest = row.totalFault === comparisonData.minFault
                     return (
-                      <tr key={row.id} className={isBest ? 'best-row' : ''}>
+                      <tr key={row.id} className={isBest ? 'best-algo-row' : ''}>
                         <td>
                           <strong>{row.name}</strong>
                         </td>
-                        <td style={{ fontFamily: 'var(--font-mono)' }}>{row.totalHit}</td>
-                        <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{row.totalFault}</td>
-                        <td style={{ fontFamily: 'var(--font-mono)' }}>{row.hitRatio}%</td>
+                        <td style={{ color: 'var(--color-text-secondary)' }}>{row.desc}</td>
+                        <td className="mono-cell">{row.totalHit}</td>
+                        <td className="mono-cell">{row.totalFault}</td>
+                        <td className="mono-cell">{row.hitRatio}%</td>
                         <td>
                           {isBest ? (
-                            <Badge variant="neutral" style={{ fontWeight: 600 }}>Terbaik</Badge>
+                            <Badge variant="hit">FAULT TERENDAH</Badge>
                           ) : (
-                            <Badge variant="neutral">—</Badge>
+                            <span style={{ fontSize: 'var(--font-size-12)', color: 'var(--color-text-muted)' }}>Standar</span>
                           )}
                         </td>
                       </tr>
@@ -199,58 +195,75 @@ export default function Compare() {
                 </tbody>
               </table>
             </div>
-          </Card>
+          </section>
 
-          {/* 2. Visualisasi Grafik Batang Horizontal (CSS/SVG Murni) */}
-          <Card title="Perbandingan Page Fault" description="Grafik batang horizontal perbandingan jumlah kegagalan halaman (semakin sedikit semakin baik).">
-            <div className="chart-container" role="img" aria-label="Grafik perbandingan page fault">
+          {/* 2. GRAFIK BATANG HORIZONTAL PROPORSIONAL (Scientific Data Visualization) */}
+          <section className="scientific-chart-panel" aria-label="Grafik Komparasi Page Fault">
+            <div className="chart-header">
+              <h2 className="chart-title">Visualisasi Komparasi Page Fault (Semakin Pendek Semakin Baik)</h2>
+              <span style={{ fontSize: 'var(--font-size-11)', fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}>
+                SKALA RELATIF 0 – {maxFaultInChart} FAULT
+              </span>
+            </div>
+
+            <div className="chart-body" role="img" aria-label="Diagram batang perbandingan page fault">
               {comparisonData.list.map((row) => {
                 const percent = (row.totalFault / maxFaultInChart) * 100
-                const isBest = row.totalFault === comparisonData.minFault
+                const isOptimal = row.id === 'Optimal'
 
                 return (
                   <div key={row.id} className="chart-row">
-                    <span className="chart-label">{row.id}</span>
-                    <div className="chart-bar-track">
+                    <span className="chart-label">{row.name}</span>
+                    <div className="chart-track">
                       <div
-                        className={`chart-bar-fill ${isBest ? 'is-best' : ''}`}
+                        className={`chart-bar ${isOptimal ? 'is-optimal' : ''}`}
                         style={{ width: `${percent}%` }}
                       />
                     </div>
-                    <span className="chart-value">{row.totalFault}</span>
+                    <span className="chart-metric">{row.totalFault} Fault</span>
                   </div>
                 )
               })}
 
-              <div className="chart-axis">
+              <div className="chart-axis-scale">
                 <span />
-                <div className="chart-axis-ticks">
+                <div className="axis-ticks">
                   <span>0</span>
-                  <span>{Math.round(maxFaultInChart / 2)}</span>
-                  <span>{maxFaultInChart} (Fault)</span>
+                  <span>{Math.round(maxFaultInChart * 0.25)}</span>
+                  <span>{Math.round(maxFaultInChart * 0.5)}</span>
+                  <span>{Math.round(maxFaultInChart * 0.75)}</span>
+                  <span>{maxFaultInChart} Fault</span>
                 </div>
                 <span />
               </div>
             </div>
-          </Card>
+          </section>
 
-          {/* 3. Kesimpulan Otomatis */}
-          <div className="conclusion-box" aria-live="polite" aria-atomic="true">
-            <strong>Kesimpulan Analisis:</strong>
-            <p style={{ marginTop: 'var(--space-4)' }}>{comparisonData.conclusion}</p>
-          </div>
+          {/* 3. KESIMPULAN ANALISIS INFORMATIF */}
+          <section className="analysis-narrative-panel" aria-live="polite">
+            <strong style={{ display: 'block', marginBottom: 'var(--space-4)', fontSize: 'var(--font-size-13)', textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--color-accent)' }}>
+              Sintesis Analisis Kinerja:
+            </strong>
+            <p>{comparisonData.conclusion}</p>
+          </section>
 
-          {/* 4. Tiga Tabel Langkah Bersebelahan / Bertumpuk */}
-          <Card title="Detail Pergantian Frame Tiap Algoritma" description="Perbandingan langkah per langkah isi memori antara FIFO, LRU, dan Optimal.">
-            <div className="side-by-side-tables">
+          {/* 4. TIGA TABEL MATRIKS LANGKAH BERSEBELAHAN */}
+          <section className="comparison-detail-section" aria-label="Detail Langkah Pergantian Tiap Algoritma">
+            <div style={{ borderBottom: '1px solid var(--color-border)', paddingBottom: 'var(--space-6)' }}>
+              <h2 style={{ fontSize: 'var(--font-size-14)', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text)' }}>
+                Inspeksi Langkah Alokasi Frame per Algoritma
+              </h2>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-16)' }}>
               {comparisonData.list.map((row) => (
-                <div key={row.id} className="algorithm-subtable">
-                  <div className="algorithm-subtable-header">
-                    <h3 style={{ fontSize: 'var(--font-size-14)' }}>
-                      {row.name} ({row.totalFault} Fault, {row.totalHit} Hit)
-                    </h3>
+                <div key={row.id} className="subtable-container">
+                  <div className="subtable-header">
+                    <span className="subtable-name">
+                      {row.name} — Total: {row.totalFault} Fault, {row.totalHit} Hit ({row.hitRatio}% Hit Ratio)
+                    </span>
                     {row.totalFault === comparisonData.minFault && (
-                      <Badge variant="neutral" style={{ fontWeight: 600 }}>Fault Terendah</Badge>
+                      <Badge variant="hit">Optimal</Badge>
                     )}
                   </div>
                   <FrameTable
@@ -261,20 +274,8 @@ export default function Compare() {
                 </div>
               ))}
             </div>
-          </Card>
+          </section>
         </>
-      ) : comparisonData.error ? (
-        <div className="error-state-box" role="alert">
-          <span className="error-state-title">Parameter Perbandingan Tidak Valid</span>
-          <p className="error-state-desc">{comparisonData.error}</p>
-        </div>
-      ) : (
-        <div className="empty-state-box">
-          <span className="empty-state-title">Belum Ada Data Perbandingan</span>
-          <p className="empty-state-desc">
-            Masukkan deretan angka reference string yang valid pada kolom di atas untuk membandingkan kinerja algoritma FIFO, LRU, dan Optimal.
-          </p>
-        </div>
       )}
     </div>
   )

@@ -15,10 +15,9 @@ export function useSimulation(initialConfig = {}) {
   const [algorithmId, setAlgorithmId] = useState(initialConfig.algorithmId || 'FIFO')
   const [inputError, setInputError] = useState(null)
 
-  // Hasil simulasi awal diinisialisasi secara sinkron
+  // Hasil simulasi awal
   const [result, setResult] = useState(() => {
-    const initialInput = initialConfig.refString || PRESET_CLASSIC
-    const { valid, numbers } = parseReferenceString(initialInput)
+    const { valid, numbers } = parseReferenceString(initialConfig.refString || PRESET_CLASSIC)
     if (!valid) return null
     const count = Math.max(1, Math.min(7, Number(initialConfig.frameCount) || 3))
     const algo = ALGORITHMS[initialConfig.algorithmId || 'FIFO'] || ALGORITHMS.FIFO

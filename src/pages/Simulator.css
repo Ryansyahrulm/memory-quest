@@ -1,32 +1,51 @@
-.simulator-page {
+.simulator-workbench {
   display: flex;
   flex-direction: column;
   gap: var(--space-20);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
 }
 
-.simulator-layout {
+.simulator-workspace-grid {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  gap: var(--space-24);
+  grid-template-columns: 320px 1fr;
+  gap: var(--space-20);
   align-items: start;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
 }
 
-@media (max-width: 860px) {
-  .simulator-layout {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 900px) {
+  .simulator-workspace-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-.simulator-sidebar {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
+/* Panel Konfigurasi (Kiri) */
+.config-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.panel-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-8);
+  margin-bottom: var(--space-4);
+}
+
+.panel-title {
+  font-size: var(--font-size-13);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+}
+
+.panel-desc {
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+  margin-top: 2px;
 }
 
 .simulator-form {
@@ -35,160 +54,238 @@
   gap: var(--space-12);
 }
 
-.simulator-quick-buttons {
+.config-quick-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
+  gap: var(--space-6);
   margin-top: calc(var(--space-4) * -1);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-4);
 }
 
-.simulator-results {
+/* Area Kerja Utama (Kanan) */
+.simulator-main-area {
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
 }
 
-/* Kotak penjelasan langkah */
-.step-explanation-box {
-  background-color: #f5f5f4;
-  border-left: 3px solid var(--color-accent);
+/* Visualisasi Frame Fisik Real-time (Centerpiece) */
+.frame-visualizer-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: var(--space-12) var(--space-16);
-  font-size: var(--font-size-14);
-  line-height: 1.4;
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.visualizer-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-8);
+}
+
+.visualizer-title {
+  font-size: var(--font-size-13);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--color-text);
-  min-height: 48px;
   display: flex;
   align-items: center;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
+  gap: var(--space-8);
 }
 
-/* Bar kontrol playback */
-.playback-controls {
+.current-access-display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-13);
+}
+
+.target-page-pill {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-14);
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--color-navy);
+  padding: 1px var(--space-8);
+  border-radius: var(--radius-sm);
+}
+
+/* Slot RAM Fisik Grid */
+.ram-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-12);
+}
+
+.ram-slot-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: #ffffff;
+  padding: var(--space-10) var(--space-12);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: center;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+/* Status Frame Sesuai Directive */
+/* 1. Frame Aktif / Mengalami Pergantian: Biru */
+.ram-slot-card.is-active-frame {
+  border-color: var(--color-frame-active-border);
+  background-color: var(--color-frame-active-subtle);
+  box-shadow: 0 0 0 1px var(--color-frame-active-border);
+}
+
+/* 2. Page Hit Frame: Hijau */
+.ram-slot-card.is-hit-frame {
+  border-color: var(--color-hit-border);
+  background-color: var(--color-hit-subtle);
+  box-shadow: 0 0 0 1px var(--color-hit-border);
+}
+
+/* 3. Empty Frame: Abu-abu */
+.ram-slot-card.is-empty-frame {
+  background-color: var(--color-frame-empty-bg);
+  border-color: var(--color-frame-empty-border);
+}
+
+.slot-index-label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-11);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.slot-page-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.slot-page-value.is-empty {
+  color: var(--color-frame-empty-text);
+  font-weight: 400;
+}
+
+.slot-status-caption {
+  font-size: var(--font-size-11);
+  font-weight: 600;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.caption-active {
+  color: var(--color-frame-active);
+}
+
+.caption-hit {
+  color: var(--color-hit);
+}
+
+.caption-stable {
+  color: var(--color-text-muted);
+}
+
+.caption-empty {
+  color: var(--color-frame-empty-text);
+}
+
+/* Kotak Penjelasan Langkah (Academic Terminal/Log Style) */
+.step-narration-box {
+  background-color: var(--color-surface-subtle);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-10) var(--space-14);
+  font-size: var(--font-size-13);
+  line-height: 1.5;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+}
+
+/* Toolbar Playback Terpadu */
+.playback-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-12);
-  padding: var(--space-12) var(--space-16);
+  padding: var(--space-10) var(--space-16);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
 }
 
-.playback-buttons {
+.playback-nav-group {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-6);
 }
 
-.playback-step-info {
+.playback-counter {
   font-family: var(--font-mono);
   font-size: var(--font-size-12);
-  color: var(--color-text-muted);
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
-.playback-speed-group {
+.playback-speed-control {
   display: flex;
   align-items: center;
-  gap: var(--space-8);
+  gap: var(--space-6);
   font-size: var(--font-size-12);
   color: var(--color-text-muted);
 }
 
-.speed-buttons {
+.speed-toggle-group {
   display: flex;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
-.speed-btn {
-  padding: var(--space-4) var(--space-8);
-  font-size: var(--font-size-12);
+.speed-option-btn {
+  padding: 3px var(--space-8);
+  font-size: var(--font-size-11);
+  font-weight: 500;
   border: none;
-  border-radius: 0;
   background-color: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-text-secondary);
   cursor: pointer;
+  border-right: 1px solid var(--color-border);
 }
 
-.speed-btn:hover {
-  background-color: #f5f5f4;
+.speed-option-btn:last-child {
+  border-right: none;
 }
 
-.speed-btn:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: -1px;
-  position: relative;
-  z-index: 1;
+.speed-option-btn:hover {
+  background-color: var(--color-surface-subtle);
 }
 
-.speed-btn.active {
+.speed-option-btn.is-active {
   background-color: var(--color-accent);
   color: #ffffff;
   font-weight: 600;
 }
 
-.simulator-table-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--space-8);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.simulator-keyboard-hint {
-  font-size: var(--font-size-12);
-  color: var(--color-text-muted);
-}
-
-.simulator-limit-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-8);
-  font-size: var(--font-size-12);
-  cursor: pointer;
-  color: var(--color-text);
-  white-space: nowrap;
-}
-
-/* Baris ringkasan metrik */
-.summary-stats-grid {
+/* Telemetry Grid */
+.telemetry-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: var(--space-12);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-}
-
-@media (max-width: 480px) {
-  .playback-controls {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-8);
-  }
-
-  .playback-buttons {
-    width: 100%;
-  }
-
-  .playback-speed-group {
-    width: 100%;
-    justify-content: space-between;
-  }
 }

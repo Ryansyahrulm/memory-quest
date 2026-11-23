@@ -2,8 +2,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--space-8) var(--space-16);
-  font-size: var(--font-size-14);
+  padding: 6px var(--space-12);
+  font-size: var(--font-size-13);
   font-weight: 500;
   border-radius: var(--radius);
   border: 1px solid transparent;
@@ -15,7 +15,7 @@
 
 .btn:focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 .btn:disabled {
@@ -23,7 +23,7 @@
   opacity: 0.5;
 }
 
-/* Variant Primary */
+/* Variant Primary (Biru Profesional) */
 .btn-primary {
   background-color: var(--color-accent);
   color: #ffffff;
@@ -35,7 +35,7 @@
   border-color: var(--color-accent-hover);
 }
 
-/* Variant Secondary */
+/* Variant Secondary (Neutral / Outline) */
 .btn-secondary {
   background-color: var(--color-surface);
   color: var(--color-text);
@@ -43,6 +43,12 @@
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background-color: #f5f5f4;
+  background-color: var(--color-surface-subtle);
   border-color: var(--color-border-hover);
+}
+
+/* Ukuran kompak untuk toolbar */
+.btn-sm {
+  padding: 3px var(--space-8);
+  font-size: var(--font-size-12);
 }

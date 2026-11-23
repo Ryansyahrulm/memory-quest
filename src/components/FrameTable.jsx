@@ -9,8 +9,8 @@ export default function FrameTable({
 }) {
   if (!steps || steps.length === 0) {
     return (
-      <div className="frame-table-container frame-table-empty">
-        Belum ada data simulasi untuk ditampilkan.
+      <div className="frame-table-container" style={{ padding: 'var(--space-20)', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: 'var(--font-size-13)' }}>
+        Belum ada riwayat simulasi untuk ditampilkan.
       </div>
     )
   }
@@ -23,14 +23,9 @@ export default function FrameTable({
   const frameIndices = Array.from({ length: frameCount }, (_, i) => i)
 
   return (
-    <div
-      className="frame-table-container"
-      tabIndex={0}
-      role="region"
-      aria-label="Tabel visualisasi simulasi frame memori (dapat digulir horizontal)"
-    >
+    <div className="frame-table-container">
       <table className="frame-table">
-        <caption className="sr-only" style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0,0,0,0)' }}>
+        <caption className="sr-only">
           {caption}
         </caption>
         <thead>
@@ -42,7 +37,7 @@ export default function FrameTable({
               <th
                 key={idx}
                 scope="col"
-                className={`ref-header-cell ${currentStepIndex === idx ? 'is-current-step' : ''}`}
+                className={`time-header-cell ${currentStepIndex === idx ? 'col-current-step' : ''}`}
               >
                 t{idx + 1}
               </th>
@@ -75,15 +70,10 @@ export default function FrameTable({
                 const isTargetCell = step.frameIndex === fIndex
                 const isCurrent = currentStepIndex === sIdx
 
-                let cellHighlightClass = ''
-                if (isTargetCell) {
-                  cellHighlightClass = step.isHit ? 'cell-hit-active' : 'cell-fault-active'
-                }
-
                 return (
                   <td
                     key={sIdx}
-                    className={`frame-value-cell ${cellHighlightClass} ${isCurrent ? 'col-current-step' : ''}`}
+                    className={`frame-value-cell ${isTargetCell ? 'cell-frame-active' : ''} ${isCurrent ? 'col-current-step' : ''}`}
                   >
                     {pageInFrame !== undefined ? (
                       pageInFrame
@@ -96,7 +86,7 @@ export default function FrameTable({
             </tr>
           ))}
 
-          {/* Baris Status (Hit / Fault) */}
+          {/* Baris Status (Hit = Hijau, Fault = Merah) */}
           <tr>
             <th className="frame-label-col" scope="row">
               Status
@@ -110,9 +100,8 @@ export default function FrameTable({
                   key={idx}
                   className={`status-row-cell ${statusClass} ${isCurrent ? 'col-current-step' : ''}`}
                   title={step.isHit ? 'Page Hit' : 'Page Fault'}
-                  aria-label={step.isHit ? 'Page Hit' : 'Page Fault'}
                 >
-                  {step.isHit ? 'H' : 'F'}
+                  {step.isHit ? 'HIT' : 'FAULT'}
                 </td>
               )
             })}

@@ -1,243 +1,241 @@
-.compare-layout {
+.compare-workbench {
   display: flex;
   flex-direction: column;
-  gap: var(--space-24);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
+  gap: var(--space-20);
 }
 
-.compare-form-card {
-  margin-bottom: var(--space-8);
+/* Panel Parameter Komparasi */
+.compare-config-bar {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
 }
 
-.compare-form-grid {
+.compare-inputs-grid {
   display: grid;
   grid-template-columns: 1fr 180px auto;
   gap: var(--space-12);
   align-items: end;
 }
 
-@media (max-width: 768px) {
-  .compare-form-grid {
+@media (max-width: 820px) {
+  .compare-inputs-grid {
     grid-template-columns: 1fr;
   }
 }
 
 .compare-preset-buttons {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-8);
+  gap: var(--space-6);
   padding-bottom: var(--space-12);
 }
 
-.compare-table-wrapper {
+/* Kotak Khusus Anomali Belady */
+.belady-scientific-box {
+  background-color: var(--color-accent-subtle);
+  border: 1px solid var(--color-accent-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  padding: var(--space-12) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.belady-title {
+  font-size: var(--font-size-13);
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.belady-content {
+  font-size: var(--font-size-13);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* Tabel Komparasi */
+.compare-table-container {
   overflow-x: auto;
-  overflow-y: hidden;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: var(--color-surface);
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
 }
 
-.compare-table-wrapper::-webkit-scrollbar {
-  height: 6px;
-}
-
-.compare-table-wrapper::-webkit-scrollbar-track {
-  background: var(--color-bg);
-  border-radius: 3px;
-}
-
-.compare-table-wrapper::-webkit-scrollbar-thumb {
-  background: var(--color-border);
-  border-radius: 3px;
-}
-
-.compare-table-wrapper::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted);
-}
-
-.compare-table-wrapper:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: -1px;
-}
-
-.compare-table {
+.compare-data-table {
   width: 100%;
-  min-width: 480px;
   border-collapse: collapse;
-  font-size: var(--font-size-14);
+  font-size: var(--font-size-13);
 }
 
-.compare-table th,
-.compare-table td {
-  padding: var(--space-12) var(--space-16);
+.compare-data-table th,
+.compare-data-table td {
+  padding: var(--space-10) var(--space-14);
   border-bottom: 1px solid var(--color-border);
   text-align: left;
 }
 
-.compare-table th {
-  background-color: #f5f5f4;
+.compare-data-table th {
+  background-color: var(--color-surface-subtle);
+  font-size: var(--font-size-12);
   font-weight: 600;
-  color: var(--color-text);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.compare-table tr:last-child td {
-  border-bottom: none;
+.compare-data-table tr.best-algo-row {
+  background-color: var(--color-hit-subtle);
 }
 
-.compare-table .best-row {
-  background-color: var(--color-accent-subtle);
+.mono-cell {
+  font-family: var(--font-mono);
+  font-weight: 600;
 }
 
-/* Horizontal Bar Chart */
-.chart-container {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
-  padding: var(--space-16);
+/* Visualisasi Grafik Batang Proporsional (Scientific Bar Chart) */
+.scientific-chart-panel {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.chart-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-title {
+  font-size: var(--font-size-13);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+.chart-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
 }
 
 .chart-row {
   display: grid;
-  grid-template-columns: 140px 1fr 60px;
+  grid-template-columns: 160px 1fr 90px;
   align-items: center;
   gap: var(--space-12);
 }
 
-@media (max-width: 540px) {
+@media (max-width: 580px) {
   .chart-row {
-    grid-template-columns: 90px 1fr 50px;
+    grid-template-columns: 110px 1fr 60px;
   }
 }
 
 .chart-label {
-  font-size: var(--font-size-14);
-  font-weight: 500;
+  font-size: var(--font-size-13);
+  font-weight: 600;
   color: var(--color-text);
 }
 
-.chart-bar-track {
+.chart-track {
   width: 100%;
-  height: 24px;
-  background-color: #f5f5f4;
-  border-radius: 4px;
+  height: 20px;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
   overflow: hidden;
   position: relative;
 }
 
-.chart-bar-fill {
+.chart-bar {
   height: 100%;
-  border-radius: 4px;
+  border-radius: 1px;
   background-color: var(--color-accent);
   transition: width var(--transition-base);
 }
 
-.chart-bar-fill.is-best {
-  background-color: var(--color-accent-hover);
+.chart-bar.is-optimal {
+  background-color: var(--color-hit);
 }
 
-.chart-value {
+.chart-metric {
   font-family: var(--font-mono);
-  font-size: var(--font-size-14);
-  font-weight: 600;
+  font-size: var(--font-size-13);
+  font-weight: 700;
   color: var(--color-text);
   text-align: right;
 }
 
-.chart-axis {
+.chart-axis-scale {
   display: grid;
-  grid-template-columns: 140px 1fr 60px;
+  grid-template-columns: 160px 1fr 90px;
   gap: var(--space-12);
-  margin-top: var(--space-4);
-  font-size: var(--font-size-12);
-  color: var(--color-text-muted);
+  margin-top: calc(var(--space-4) * -1);
 }
 
-@media (max-width: 540px) {
-  .chart-row {
-    grid-template-columns: 80px 1fr 45px;
-    gap: var(--space-8);
-  }
-
-  .chart-axis {
-    grid-template-columns: 80px 1fr 45px;
-    gap: var(--space-8);
-  }
-
-  .chart-label {
-    font-size: var(--font-size-12);
+@media (max-width: 580px) {
+  .chart-axis-scale {
+    grid-template-columns: 110px 1fr 60px;
   }
 }
 
-.chart-axis-ticks {
+.axis-ticks {
   display: flex;
   justify-content: space-between;
   border-top: 1px solid var(--color-border);
-  padding-top: var(--space-4);
+  padding-top: 3px;
   font-family: var(--font-mono);
+  font-size: var(--font-size-11);
+  color: var(--color-text-muted);
 }
 
-/* Kesimpulan Otomatis */
-.conclusion-box {
-  background-color: #f5f5f4;
-  border-left: 3px solid var(--color-accent);
+/* Narasi Kesimpulan Analisis */
+.analysis-narrative-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
   border-radius: var(--radius);
-  padding: var(--space-16);
+  padding: var(--space-14) var(--space-16);
   font-size: var(--font-size-14);
   line-height: 1.6;
   color: var(--color-text);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
 }
 
-/* Tiga tabel ringkas: berurutan ke bawah dan terisolasi horizontal */
-.side-by-side-tables {
+/* Detail Tiga Algoritma */
+.comparison-detail-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-20);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
+  gap: var(--space-16);
 }
 
-.algorithm-subtable {
+.subtable-container {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
+  gap: var(--space-6);
 }
 
-.algorithm-subtable-header {
+.subtable-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: var(--space-8);
-  flex-wrap: wrap;
+  align-items: center;
 }
 
-/* Kotak Belady Anomaly */
-.belady-box {
-  border: 1px dashed var(--color-accent);
-  border-radius: var(--radius);
-  padding: var(--space-16);
-  background-color: var(--color-accent-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-8);
+.subtable-name {
+  font-size: var(--font-size-13);
+  font-weight: 600;
+  color: var(--color-text);
 }

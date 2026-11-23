@@ -1,157 +1,175 @@
-.learn-container {
+.learn-workbench {
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
-  max-width: 860px;
+  max-width: 980px;
 }
 
-.learn-section {
+.learn-module-section {
   display: flex;
   flex-direction: column;
+  gap: var(--space-14);
+}
+
+.module-section-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-8);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.module-section-title {
+  font-size: var(--font-size-16);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+/* Kartu Konsep 2x2 */
+.concepts-academic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--space-12);
 }
 
-/* Daftar istilah konsep dasar */
-.learn-glossary {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.glossary-item {
-  display: grid;
-  grid-template-columns: 160px 1fr;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.glossary-item:last-child {
-  border-bottom: none;
-}
-
-.glossary-item dt {
-  font-size: var(--font-size-14);
-  font-weight: 600;
-  padding: var(--space-12) var(--space-16);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  border-right: 1px solid var(--color-border);
-}
-
-.glossary-item dd {
-  font-size: var(--font-size-14);
-  line-height: 1.6;
-  padding: var(--space-12) var(--space-16);
-  color: var(--color-text);
-  margin: 0;
-}
-
-@media (max-width: 540px) {
-  .glossary-item {
-    grid-template-columns: 1fr;
-  }
-  .glossary-item dt {
-    border-right: none;
-    border-bottom: 1px solid var(--color-border);
-    padding-bottom: var(--space-8);
-  }
-}
-
-/* Bagian Algoritma */
-.algo-learn-card {
+.academic-concept-box {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: var(--space-20);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-16);
-}
-
-.algo-header {
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: var(--space-12);
-  font-size: var(--font-size-14);
-  line-height: 1.6;
-}
-
-.algo-pro-con-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-16);
-  font-size: var(--font-size-14);
-}
-
-@media (max-width: 600px) {
-  .algo-pro-con-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.pro-list,
-.con-list {
-  padding-left: var(--space-20);
-  margin-top: var(--space-4);
+  padding: var(--space-14) var(--space-16);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+}
+
+.concept-box-tag {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-11);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.concept-box-heading {
   font-size: var(--font-size-14);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.concept-box-text {
+  font-size: var(--font-size-13);
   line-height: 1.5;
+  color: var(--color-text-secondary);
+}
+
+/* Modul Algoritma Spesifik */
+.algo-academic-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-18);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.algo-mechanism-box {
+  background-color: var(--color-surface-subtle);
+  border-left: 3px solid var(--color-accent);
+  padding: var(--space-10) var(--space-14);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-13);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.tradeoff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-14);
+}
+
+@media (max-width: 640px) {
+  .tradeoff-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tradeoff-column {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-12) var(--space-14);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.tradeoff-title {
+  font-size: var(--font-size-12);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tradeoff-title.is-pro {
+  color: var(--color-hit);
+}
+
+.tradeoff-title.is-con {
+  color: var(--color-fault);
+}
+
+.tradeoff-items {
+  padding-left: var(--space-16);
+  font-size: var(--font-size-13);
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 
 /* Tabel Mini Statis */
-.static-table-wrapper {
+.mini-table-wrapper {
   overflow-x: auto;
-  max-width: 100%;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  margin-top: var(--space-8);
-  -webkit-overflow-scrolling: touch;
+  background-color: #ffffff;
 }
 
-.static-table-wrapper:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: -1px;
-}
-
-.static-table {
+.academic-mini-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-12);
-  font-family: var(--font-mono);
   text-align: center;
 }
 
-.static-table th,
-.static-table td {
-  padding: var(--space-4) var(--space-8);
+.academic-mini-table th,
+.academic-mini-table td {
+  padding: 6px var(--space-8);
   border: 1px solid var(--color-border);
   min-width: 36px;
+  height: 32px;
 }
 
-.static-table th {
-  background-color: #f5f5f4;
+.academic-mini-table th {
+  background-color: var(--color-surface-subtle);
   font-weight: 600;
-  font-family: var(--font-sans);
+  color: var(--color-text-secondary);
 }
 
-.static-hit {
+.academic-mini-table td.static-hit {
   background-color: var(--color-hit-subtle);
   color: var(--color-hit);
-  font-weight: 600;
+  font-weight: 700;
+  font-family: var(--font-mono);
 }
 
-.static-fault {
+.academic-mini-table td.static-fault {
   background-color: var(--color-fault-subtle);
   color: var(--color-fault);
-  font-weight: 600;
-}
-
-.table-note {
-  font-size: var(--font-size-12);
-  color: var(--color-text-muted);
-  margin-top: var(--space-8);
-  line-height: 1.5;
+  font-weight: 700;
+  font-family: var(--font-mono);
 }

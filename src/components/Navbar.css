@@ -1,35 +1,36 @@
 .navbar {
-  border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  background-color: var(--color-navy);
+  color: #f8fafc;
+  border-bottom: 1px solid #1e293b;
   position: sticky;
   top: 0;
   z-index: 100;
-  width: 100%;
 }
 
 .navbar-inner {
-  max-width: 1080px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 0 var(--space-16);
-  min-height: 52px;
+  padding: 0 var(--space-20);
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-16);
+  gap: var(--space-20);
 }
 
-.navbar-header {
+.navbar-brand-group {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 52px;
+  gap: var(--space-12);
 }
 
 .navbar-brand {
-  font-size: var(--font-size-16);
-  font-weight: 600;
-  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-15);
+  font-weight: 700;
+  color: #ffffff;
   text-decoration: none;
+  letter-spacing: -0.01em;
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -37,45 +38,19 @@
 
 .navbar-brand:hover {
   text-decoration: none;
-  color: var(--color-accent);
+  color: #93c5fd;
 }
 
-.navbar-brand:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-  border-radius: var(--radius);
-}
-
-/* Tombol Toggle Hamburger (hanya muncul di layar mobile) */
-.navbar-toggle {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background-color: var(--color-surface);
-  color: var(--color-text);
-  cursor: pointer;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.navbar-toggle:hover {
-  background-color: #f5f5f4;
-  border-color: var(--color-border);
-}
-
-.navbar-toggle:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* Menu Navigasi Desktop */
-.navbar-menu {
-  display: flex;
-  align-items: center;
+.navbar-course-tag {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-11);
+  font-weight: 600;
+  padding: 2px var(--space-6);
+  border-radius: var(--radius-sm);
+  background-color: #1e293b;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  letter-spacing: 0.04em;
 }
 
 .navbar-nav {
@@ -83,93 +58,54 @@
   align-items: center;
   list-style: none;
   gap: var(--space-4);
+  overflow-x: auto;
+  white-space: nowrap;
 }
 
 .navbar-link {
-  display: inline-block;
-  padding: var(--space-8) var(--space-12);
-  font-size: var(--font-size-14);
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 var(--space-12);
+  font-size: var(--font-size-13);
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: #94a3b8;
   text-decoration: none;
   border-radius: var(--radius);
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .navbar-link:hover {
-  color: var(--color-text);
-  background-color: #f5f5f4;
+  color: #ffffff;
+  background-color: #1e293b;
   text-decoration: none;
 }
 
 .navbar-link.active {
-  color: var(--color-accent);
-  background-color: var(--color-accent-subtle);
+  color: #ffffff;
+  background-color: #1e3a8a;
   font-weight: 600;
   text-decoration: none;
+  box-shadow: inset 0 -2px 0 #60a5fa;
 }
 
-.navbar-link:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-/* Navigasi Responsif Hamburger (<= 640px) */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .navbar-inner {
+    height: auto;
+    padding: var(--space-8) var(--space-16);
     flex-direction: column;
-    align-items: stretch;
-    padding: 0 var(--space-12);
-    min-height: auto;
-  }
-
-  .navbar-header {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .navbar-toggle {
-    display: flex;
-  }
-
-  .navbar-menu {
-    display: none;
-    width: 100%;
-    padding-bottom: var(--space-12);
-    border-top: 1px solid var(--color-border);
-  }
-
-  .navbar-menu.is-open {
-    display: flex;
-    animation: navbarDropdown 150ms ease-out;
+    align-items: flex-start;
+    gap: var(--space-8);
   }
 
   .navbar-nav {
-    flex-direction: column;
-    align-items: stretch;
     width: 100%;
-    gap: var(--space-4);
-    padding-top: var(--space-8);
+    gap: var(--space-2);
   }
 
   .navbar-link {
-    width: 100%;
-    display: block;
-    padding: var(--space-8) var(--space-12);
-    font-size: var(--font-size-14);
-  }
-}
-
-@keyframes navbarDropdown {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    height: 32px;
+    padding: 0 var(--space-8);
+    font-size: var(--font-size-12);
   }
 }
