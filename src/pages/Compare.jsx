@@ -229,9 +229,9 @@ export default function Compare() {
                 <span />
                 <div className="axis-ticks">
                   <span>0</span>
-                  <span>{Math.round(maxFaultInChart * 0.25)}</span>
-                  <span>{Math.round(maxFaultInChart * 0.5)}</span>
-                  <span>{Math.round(maxFaultInChart * 0.75)}</span>
+                  <span className="axis-tick-mid">{Math.round(maxFaultInChart * 0.25)}</span>
+                  <span className="axis-tick-mid">{Math.round(maxFaultInChart * 0.5)}</span>
+                  <span className="axis-tick-mid">{Math.round(maxFaultInChart * 0.75)}</span>
                   <span>{maxFaultInChart} Fault</span>
                 </div>
                 <span />
@@ -255,25 +255,25 @@ export default function Compare() {
               </h2>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-16)' }}>
-              {comparisonData.list.map((row) => (
-                <div key={row.id} className="subtable-container">
-                  <div className="subtable-header">
-                    <span className="subtable-name">
-                      {row.name} — Total: {row.totalFault} Fault, {row.totalHit} Hit ({row.hitRatio}% Hit Ratio)
-                    </span>
-                    {row.totalFault === comparisonData.minFault && (
-                      <Badge variant="hit">Optimal</Badge>
-                    )}
+              <div className="subtables-stack">
+                {comparisonData.list.map((row) => (
+                  <div key={row.id} className="subtable-container">
+                    <div className="subtable-header">
+                      <span className="subtable-name">
+                        {row.name} — Total: {row.totalFault} Fault, {row.totalHit} Hit ({row.hitRatio}% Hit Ratio)
+                      </span>
+                      {row.totalFault === comparisonData.minFault && (
+                        <Badge variant="hit">Optimal</Badge>
+                      )}
+                    </div>
+                    <FrameTable
+                      steps={row.steps}
+                      frameCount={frameCount}
+                      caption={`Visualisasi langkah ${row.name}`}
+                    />
                   </div>
-                  <FrameTable
-                    steps={row.steps}
-                    frameCount={frameCount}
-                    caption={`Visualisasi langkah ${row.name}`}
-                  />
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
           </section>
         </>
       )}

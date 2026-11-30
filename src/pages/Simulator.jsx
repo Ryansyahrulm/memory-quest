@@ -276,69 +276,69 @@ export default function Simulator() {
 
               {/* 3. TABEL RIWAYAT SIMULASI (History Matrix) */}
               <section aria-label="Riwayat Matriks Alokasi Frame">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-8)' }}>
-                  <span style={{ fontSize: 'var(--font-size-12)', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>
-                    Matriks Riwayat Alokasi Halaman per Waktu
-                  </span>
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-6)', fontSize: 'var(--font-size-12)', cursor: 'pointer', color: 'var(--color-text-secondary)' }}>
-                    <input
-                      type="checkbox"
-                      checked={limitToCurrentStep}
-                      onChange={(e) => setLimitToCurrentStep(e.target.checked)}
+                    <div className="matrix-header-bar">
+                      <span className="matrix-header-title">
+                        Matriks Riwayat Alokasi Halaman per Waktu
+                      </span>
+                        <label className="matrix-limit-label">
+                          <input
+                            type="checkbox"
+                            checked={limitToCurrentStep}
+                            onChange={(e) => setLimitToCurrentStep(e.target.checked)}
+                          />
+                          Batasi visualisasi sampai langkah saat ini
+                        </label>
+                    </div>
+
+                    <FrameTable
+                      steps={result.steps}
+                      frameCount={frameCount}
+                      currentStepIndex={currentStepIndex}
+                      limitToCurrentStep={limitToCurrentStep}
                     />
-                    Batasi visualisasi sampai langkah saat ini
-                  </label>
+
+                    <span style={{ fontSize: 'var(--font-size-11)', color: 'var(--color-text-muted)', marginTop: 'var(--space-4)', display: 'block' }}>
+                      Petunjuk Pintasan Keyboard: [←] Langkah Mundur | [→] Langkah Maju | [Spasi] Putar / Jeda
+                    </span>
+                  </section>
+
+                  {/* 4. STATISTIK HASIL RINGKAS & MUDAH DIBACA */}
+                  <section className="telemetry-grid" aria-label="Metrik Telemetri Simulasi">
+                    <StatBlock
+                      label="Total Hit"
+                      value={result.totalHit}
+                      variant="hit"
+                      description="Ditemukan di RAM"
+                    />
+                    <StatBlock
+                      label="Total Fault"
+                      value={result.totalFault}
+                      variant="fault"
+                      description="Pergantian frame"
+                    />
+                    <StatBlock
+                      label="Hit Ratio"
+                      value={`${result.hitRatio}%`}
+                      variant="accent"
+                      description="Efisiensi demand paging"
+                    />
+                    <StatBlock
+                      label="Fault Ratio"
+                      value={`${(100 - result.hitRatio).toFixed(2)}%`}
+                      variant="default"
+                      description="Frekuensi interupsi I/O"
+                    />
+                  </section>
+                </>
+                ) : (
+                <div style={{ padding: 'var(--space-32)', textAlign: 'center', backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius)' }}>
+                  <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-13)' }}>
+                    {inputError || 'Masukkan parameter simulasi di panel samping dan klik "Terapkan & Jalankan".'}
+                  </p>
                 </div>
-
-                <FrameTable
-                  steps={result.steps}
-                  frameCount={frameCount}
-                  currentStepIndex={currentStepIndex}
-                  limitToCurrentStep={limitToCurrentStep}
-                />
-                
-                <span style={{ fontSize: 'var(--font-size-11)', color: 'var(--color-text-muted)', marginTop: 'var(--space-4)', display: 'block' }}>
-                  Petunjuk Pintasan Keyboard: [←] Langkah Mundur | [→] Langkah Maju | [Spasi] Putar / Jeda
-                </span>
-              </section>
-
-              {/* 4. STATISTIK HASIL RINGKAS & MUDAH DIBACA */}
-              <section className="telemetry-grid" aria-label="Metrik Telemetri Simulasi">
-                <StatBlock
-                  label="Total Hit"
-                  value={result.totalHit}
-                  variant="hit"
-                  description="Ditemukan di RAM"
-                />
-                <StatBlock
-                  label="Total Fault"
-                  value={result.totalFault}
-                  variant="fault"
-                  description="Pergantian frame"
-                />
-                <StatBlock
-                  label="Hit Ratio"
-                  value={`${result.hitRatio}%`}
-                  variant="accent"
-                  description="Efisiensi demand paging"
-                />
-                <StatBlock
-                  label="Fault Ratio"
-                  value={`${(100 - result.hitRatio).toFixed(2)}%`}
-                  variant="default"
-                  description="Frekuensi interupsi I/O"
-                />
-              </section>
-            </>
-          ) : (
-            <div style={{ padding: 'var(--space-32)', textAlign: 'center', backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius)' }}>
-              <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-13)' }}>
-                {inputError || 'Masukkan parameter simulasi di panel samping dan klik "Terapkan & Jalankan".'}
-              </p>
-            </div>
           )}
-        </main>
+              </main>
+            </div>
       </div>
-    </div>
-  )
+      )
 }

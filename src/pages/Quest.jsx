@@ -338,78 +338,78 @@ export default function Quest() {
 
       {/* Toolbar Pemilihan Level Kesulitan */}
       <section className="quest-level-toolbar" aria-label="Pemilihan Tingkat Kesulitan">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-8)' }}>
-          <span style={{ fontSize: 'var(--font-size-12)', fontWeight: 600, color: 'var(--color-text-secondary)', textTransform: 'uppercase' }}>
-            Tingkat Kesulitan:
-          </span>
-          <div className="level-buttons-group">
-            {Object.values(LEVELS).map((lvl) => (
-              <button
-                key={lvl.id}
-                type="button"
-                className={`level-btn ${levelKey === lvl.id ? 'is-active' : ''}`}
-                onClick={() => handleSelectLevel(lvl.id)}
-              >
-                {lvl.label} ({lvl.algoName}, {lvl.frameCount} Frame)
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--font-size-11)', color: 'var(--color-text-muted)' }}>
-          Seed ID: #{seed}
-        </span>
-      </section>
-
-      {/* Bar Telemetri Quest */}
-      <section className="quest-telemetry-row" aria-label="Telemetri Status Pemain">
-        <div className="quest-telemetry-cell">
-          <span className="telemetry-cell-label">Sisa Nyawa</span>
-          <span className="telemetry-cell-value is-lives">{lives} / 3</span>
-        </div>
-        <div className="quest-telemetry-cell">
-          <span className="telemetry-cell-label">Perolehan Skor</span>
-          <span className="telemetry-cell-value is-score">{score} Poin</span>
-        </div>
-        <div className="quest-telemetry-cell">
-          <span className="telemetry-cell-label">Skor Tertinggi ({activeLevel.label})</span>
-          <span className="telemetry-cell-value">{highScore} Poin</span>
-        </div>
-        <div className="quest-telemetry-cell">
-          <span className="telemetry-cell-label">Kemajuan Langkah</span>
-          <span className="telemetry-cell-value">
-            {Math.min(stepIndex + 1, activeLevel.pagesCount)} / {activeLevel.pagesCount}
-          </span>
-        </div>
-      </section>
-
-      {/* Papan Tantangan Interaktif */}
-      {phase !== 'game_over' ? (
-        <section className="quest-challenge-board" aria-label="Papan Pertanyaan dan Frame Memori">
-          {/* Header Pertanyaan Halaman yang Diminta */}
-          <div className="quest-question-header">
-            <div className="target-page-container">
-              <span style={{ fontSize: 'var(--font-size-14)', fontWeight: 600, color: 'var(--color-text)' }}>
-                Halaman yang Diminta Prosesor:
+            <div className="quest-level-selector">
+              <span className="quest-level-label">
+                Tingkat Kesulitan:
               </span>
-              <span className="target-page-display">
-                {currentGroundStep?.page}
-              </span>
+              <div className="level-buttons-group">
+                {Object.values(LEVELS).map((lvl) => (
+                  <button
+                    key={lvl.id}
+                    type="button"
+                    className={`level-btn ${levelKey === lvl.id ? 'is-active' : ''}`}
+                    onClick={() => handleSelectLevel(lvl.id)}
+                  >
+                    {lvl.label} ({lvl.algoName}, {lvl.frameCount} Frame)
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <span style={{ fontSize: 'var(--font-size-12)', fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}>
-              Langkah {stepIndex + 1} dari {activeLevel.pagesCount}
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'var(--font-size-11)', color: 'var(--color-text-muted)' }}>
+              Seed ID: #{seed}
             </span>
-          </div>
+          </section>
 
-          {/* Kondisi Frame Memori Saat Ini */}
-          <div className="quest-ram-section">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: 'var(--font-size-12)', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>
-                Kondisi {activeLevel.frameCount} Slot Frame Memori Fisik:
+          {/* Bar Telemetri Quest */}
+          <section className="quest-telemetry-row" aria-label="Telemetri Status Pemain">
+            <div className="quest-telemetry-cell">
+              <span className="telemetry-cell-label">Sisa Nyawa</span>
+              <span className="telemetry-cell-value is-lives">{lives} / 3</span>
+            </div>
+            <div className="quest-telemetry-cell">
+              <span className="telemetry-cell-label">Perolehan Skor</span>
+              <span className="telemetry-cell-value is-score">{score} Poin</span>
+            </div>
+            <div className="quest-telemetry-cell">
+              <span className="telemetry-cell-label">Skor Tertinggi ({activeLevel.label})</span>
+              <span className="telemetry-cell-value">{highScore} Poin</span>
+            </div>
+            <div className="quest-telemetry-cell">
+              <span className="telemetry-cell-label">Kemajuan Langkah</span>
+              <span className="telemetry-cell-value">
+                {Math.min(stepIndex + 1, activeLevel.pagesCount)} / {activeLevel.pagesCount}
               </span>
-              {phase === 'select_victim' && (
-                <span style={{ fontSize: 'var(--font-size-12)', fontWeight: 600, color: 'var(--color-frame-active)' }}>
+            </div>
+          </section>
+
+          {/* Papan Tantangan Interaktif */}
+          {phase !== 'game_over' ? (
+            <section className="quest-challenge-board" aria-label="Papan Pertanyaan dan Frame Memori">
+              {/* Header Pertanyaan Halaman yang Diminta */}
+              <div className="quest-question-header">
+                <div className="target-page-container">
+                  <span style={{ fontSize: 'var(--font-size-14)', fontWeight: 600, color: 'var(--color-text)' }}>
+                    Halaman yang Diminta Prosesor:
+                  </span>
+                  <span className="target-page-display">
+                    {currentGroundStep?.page}
+                  </span>
+                </div>
+
+                <span style={{ fontSize: 'var(--font-size-12)', fontFamily: 'var(--font-mono)', color: 'var(--color-text-muted)' }}>
+                  Langkah {stepIndex + 1} dari {activeLevel.pagesCount}
+                </span>
+              </div>
+
+              {/* Kondisi Frame Memori Saat Ini */}
+              <div className="quest-ram-section">
+                    <div className="quest-ram-header">
+                      <span className="quest-ram-title">
+                        Kondisi {activeLevel.frameCount} Slot Frame Memori Fisik:
+                      </span>
+                      {phase === 'select_victim' && (
+                <span className="quest-ram-prompt">
                   PILIH FRAME YANG AKAN DIKELUARKAN
                 </span>
               )}
@@ -445,127 +445,127 @@ export default function Quest() {
             </div>
           </div>
 
-          {/* Sisa Deretan Halaman Mendatang (Dukungan Analisis Optimal) */}
-          <div style={{ fontSize: 'var(--font-size-12)', color: 'var(--color-text-muted)', borderTop: '1px solid var(--color-border)', paddingTop: 'var(--space-8)' }}>
-            Sisa deretan halaman mendatang:{' '}
-            <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text)' }}>
-              {referenceString.slice(stepIndex + 1).join(', ') || '(akhir deretan)'}
-            </span>
-          </div>
+                    {/* Sisa Deretan Halaman Mendatang (Dukungan Analisis Optimal) */}
+                      <div className="quest-upcoming-refs">
+                        Sisa deretan halaman mendatang:{' '}
+                        <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text)' }}>
+                          {referenceString.slice(stepIndex + 1).join(', ') || '(akhir deretan)'}
+                        </span>
+                      </div>
 
-          {/* Kotak Petunjuk jika Diaktifkan */}
-          {hintText && (
-            <div className="quest-feedback-alert is-hint" role="note">
-              {hintText}
-            </div>
-          )}
+                      {/* Kotak Petunjuk jika Diaktifkan */}
+                      {hintText && (
+                        <div className="quest-feedback-alert is-hint" role="note">
+                          {hintText}
+                        </div>
+                      )}
 
-          {/* Kotak Umpan Balik Jawaban */}
-          {feedback && (
-            <div
-              className={`quest-feedback-alert ${feedback.type === 'success' ? 'is-success' : feedback.type === 'error' ? 'is-error' : 'is-hint'}`}
-              role="alert"
-            >
-              {feedback.text}
-            </div>
-          )}
+                      {/* Kotak Umpan Balik Jawaban */}
+                      {feedback && (
+                        <div
+                          className={`quest-feedback-alert ${feedback.type === 'success' ? 'is-success' : feedback.type === 'error' ? 'is-error' : 'is-hint'}`}
+                          role="alert"
+                        >
+                          {feedback.text}
+                        </div>
+                      )}
 
-          {/* Tombol Kontrol Interaksi */}
-          <div className="quest-action-controls">
-            {phase === 'guess_hit_fault' && (
-              <>
-                <Button variant="primary" onClick={() => handleGuess(true)}>
-                  Tebak Hit (H)
-                </Button>
-                <Button variant="secondary" onClick={() => handleGuess(false)}>
-                  Tebak Fault (F)
-                </Button>
-                {!hintUsed && (
-                  <Button variant="secondary" onClick={handleUseHint} style={{ marginLeft: 'auto' }} className="btn-sm">
-                    Gunakan Petunjuk (-5 Poin)
-                  </Button>
+                      {/* Tombol Kontrol Interaksi */}
+                      <div className="quest-action-controls">
+                        {phase === 'guess_hit_fault' && (
+                          <>
+                            <Button variant="primary" onClick={() => handleGuess(true)}>
+                              Tebak Hit (H)
+                            </Button>
+                            <Button variant="secondary" onClick={() => handleGuess(false)}>
+                              Tebak Fault (F)
+                            </Button>
+                            {!hintUsed && (
+                                <Button variant="secondary" onClick={handleUseHint} className="btn-sm quest-hint-btn">
+                                  Gunakan Petunjuk (-5 Poin)
+                                </Button>
                 )}
-              </>
-            )}
+                              </>
+                            )}
 
-            {phase === 'step_done' && (
-              <Button variant="primary" onClick={handleNextStep}>
-                {stepIndex + 1 >= activeLevel.pagesCount ? 'Buka Laporan Evaluasi' : 'Langkah Berikutnya (Spasi) →'}
-              </Button>
-            )}
-          </div>
+                            {phase === 'step_done' && (
+                              <Button variant="primary" onClick={handleNextStep}>
+                                {stepIndex + 1 >= activeLevel.pagesCount ? 'Buka Laporan Evaluasi' : 'Langkah Berikutnya (Spasi) →'}
+                              </Button>
+                            )}
+                          </div>
 
-          <span style={{ fontSize: 'var(--font-size-11)', color: 'var(--color-text-muted)' }}>
-            Pintasan Keyboard: [H] Prediksi Hit | [F] Prediksi Fault | [1..{activeLevel.frameCount}] Pilih Slot Frame | [Enter / Spasi] Lanjutkan
-          </span>
-        </section>
-      ) : (
-        /* Laporan Hasil Akhir Evaluasi */
-        <section className="evaluation-report-panel" aria-label="Laporan Hasil Evaluasi">
-          <div style={{ borderBottom: '1px solid var(--color-border)', paddingBottom: 'var(--space-8)' }}>
-            <h2 style={{ fontSize: 'var(--font-size-16)', fontWeight: 700, textTransform: 'uppercase', color: lives > 0 ? 'var(--color-hit)' : 'var(--color-fault)' }}>
-              {lives > 0 ? 'Evaluasi Selesai: Tantangan Berhasil Dituntaskan' : 'Evaluasi Berakhir: Seluruh Nyawa Habis'}
-            </h2>
-          </div>
+                        <span style={{ fontSize: 'var(--font-size-11)', color: 'var(--color-text-muted)' }}>
+                          Pintasan Keyboard: [H] Prediksi Hit | [F] Prediksi Fault | [1..{activeLevel.frameCount}] Pilih Slot Frame | [Enter / Spasi] Lanjutkan
+                        </span>
+                      </section>
+                      ) : (
+                      /* Laporan Hasil Akhir Evaluasi */
+                      <section className="evaluation-report-panel" aria-label="Laporan Hasil Evaluasi">
+                        <div style={{ borderBottom: '1px solid var(--color-border)', paddingBottom: 'var(--space-8)' }}>
+                          <h2 style={{ fontSize: 'var(--font-size-16)', fontWeight: 700, textTransform: 'uppercase', color: lives > 0 ? 'var(--color-hit)' : 'var(--color-fault)' }}>
+                            {lives > 0 ? 'Evaluasi Selesai: Tantangan Berhasil Dituntaskan' : 'Evaluasi Berakhir: Seluruh Nyawa Habis'}
+                          </h2>
+                        </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 'var(--space-12)' }}>
-            <StatBlock label="Skor Akhir" value={score} variant="accent" description="Poin diperoleh" />
-            <StatBlock label="Skor Tertinggi" value={highScore} variant="default" description="Tersimpan di browser" />
-            <StatBlock label="Akurasi" value={`${accuracy}%`} variant={accuracy >= 70 ? 'hit' : 'fault'} description="Tingkat ketepatan" />
-            <StatBlock label="Sisa Nyawa" value={lives} variant={lives > 0 ? 'hit' : 'fault'} description="Dari 3 nyawa" />
-          </div>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 'var(--space-12)' }}>
+                          <StatBlock label="Skor Akhir" value={score} variant="accent" description="Poin diperoleh" />
+                          <StatBlock label="Skor Tertinggi" value={highScore} variant="default" description="Tersimpan di browser" />
+                          <StatBlock label="Akurasi" value={`${accuracy}%`} variant={accuracy >= 70 ? 'hit' : 'fault'} description="Tingkat ketepatan" />
+                          <StatBlock label="Sisa Nyawa" value={lives} variant={lives > 0 ? 'hit' : 'fault'} description="Dari 3 nyawa" />
+                        </div>
 
-          {/* Log Evaluasi Kesalahan */}
-          <div>
-            <span style={{ fontSize: 'var(--font-size-13)', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text)', display: 'block', marginBottom: 'var(--space-8)' }}>
-              Catatan Kesalahan dan Rekomendasi Pemahaman:
-            </span>
-            {mistakes.length === 0 ? (
-              <div style={{ padding: 'var(--space-12)', backgroundColor: 'var(--color-hit-subtle)', border: '1px solid var(--color-hit-border)', borderRadius: 'var(--radius)', color: 'var(--color-hit)', fontSize: 'var(--font-size-13)' }}>
-                Sempurna! Anda menyelesaikan seluruh langkah tanpa kesalahan. Konsep algoritma {activeLevel.algoName} telah Anda kuasai dengan baik.
-              </div>
-            ) : (
-              <div className="mistakes-table-wrapper">
-                <table className="mistakes-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Langkah</th>
-                      <th scope="col">Akses</th>
-                      <th scope="col">Jawaban Anda</th>
-                      <th scope="col">Jawaban Benar</th>
-                      <th scope="col">Penjelasan Akademis</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {mistakes.map((m, idx) => (
-                      <tr key={idx}>
-                        <td style={{ fontFamily: 'var(--font-mono)' }}>t{m.step}</td>
-                        <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{m.page}</td>
-                        <td>
-                          <Badge variant="fault">{m.yourAnswer}</Badge>
-                        </td>
-                        <td>
-                          <Badge variant="hit">{m.correctAnswer}</Badge>
-                        </td>
-                        <td style={{ color: 'var(--color-text-secondary)' }}>{m.explanation}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
+                        {/* Log Evaluasi Kesalahan */}
+                        <div>
+                          <span style={{ fontSize: 'var(--font-size-13)', fontWeight: 600, textTransform: 'uppercase', color: 'var(--color-text)', display: 'block', marginBottom: 'var(--space-8)' }}>
+                            Catatan Kesalahan dan Rekomendasi Pemahaman:
+                          </span>
+                          {mistakes.length === 0 ? (
+                            <div style={{ padding: 'var(--space-12)', backgroundColor: 'var(--color-hit-subtle)', border: '1px solid var(--color-hit-border)', borderRadius: 'var(--radius)', color: 'var(--color-hit)', fontSize: 'var(--font-size-13)' }}>
+                              Sempurna! Anda menyelesaikan seluruh langkah tanpa kesalahan. Konsep algoritma {activeLevel.algoName} telah Anda kuasai dengan baik.
+                            </div>
+                          ) : (
+                            <div className="mistakes-table-wrapper">
+                              <table className="mistakes-table">
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Langkah</th>
+                                    <th scope="col">Akses</th>
+                                    <th scope="col">Jawaban Anda</th>
+                                    <th scope="col">Jawaban Benar</th>
+                                    <th scope="col">Penjelasan Akademis</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {mistakes.map((m, idx) => (
+                                    <tr key={idx}>
+                                      <td style={{ fontFamily: 'var(--font-mono)' }}>t{m.step}</td>
+                                      <td style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{m.page}</td>
+                                      <td>
+                                        <Badge variant="fault">{m.yourAnswer}</Badge>
+                                      </td>
+                                      <td>
+                                        <Badge variant="hit">{m.correctAnswer}</Badge>
+                                      </td>
+                                      <td style={{ color: 'var(--color-text-secondary)' }}>{m.explanation}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+                        </div>
 
-          <div style={{ display: 'flex', gap: 'var(--space-10)', marginTop: 'var(--space-8)' }}>
-            <Button variant="primary" onClick={() => resetGame(seed)}>
-              Ulangi Dataset Ini (Seed #{seed})
-            </Button>
-            <Button variant="secondary" onClick={() => resetGame(Math.floor(Math.random() * 10000) + 1)}>
-              Acak Dataset Baru
-            </Button>
-          </div>
-        </section>
+                          <div className="quest-report-actions">
+                            <Button variant="primary" onClick={() => resetGame(seed)}>
+                              Ulangi Dataset Ini (Seed #{seed})
+                            </Button>
+                            <Button variant="secondary" onClick={() => resetGame(Math.floor(Math.random() * 10000) + 1)}>
+                              Acak Dataset Baru
+                            </Button>
+                          </div>
+                      </section>
       )}
-    </div>
-  )
+                    </div>
+                    )
 }

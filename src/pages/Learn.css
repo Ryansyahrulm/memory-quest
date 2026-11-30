@@ -2,21 +2,27 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-24);
+  width: 100%;
   max-width: 980px;
+  min-width: 0;
 }
 
 .learn-module-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-14);
+  gap: var(--space-12);
+  width: 100%;
+  min-width: 0;
 }
 
 .module-section-header {
   border-bottom: 1px solid var(--color-border);
   padding-bottom: var(--space-8);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-8);
 }
 
 .module-section-title {
@@ -29,18 +35,21 @@
 /* Kartu Konsep 2x2 */
 .concepts-academic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: var(--space-12);
+  width: 100%;
+  min-width: 0;
 }
 
 .academic-concept-box {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: var(--space-14) var(--space-16);
+  padding: var(--space-12) var(--space-16);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  min-width: 0;
 }
 
 .concept-box-tag {
@@ -68,42 +77,53 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: var(--space-18);
+  padding: var(--space-16);
   display: flex;
   flex-direction: column;
-  gap: var(--space-14);
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .algo-mechanism-box {
   background-color: var(--color-surface-subtle);
   border-left: 3px solid var(--color-accent);
-  padding: var(--space-10) var(--space-14);
+  padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-sm);
   font-size: var(--font-size-13);
   line-height: 1.5;
   color: var(--color-text);
+  min-width: 0;
 }
 
 .tradeoff-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-14);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  width: 100%;
+  min-width: 0;
 }
 
 @media (max-width: 640px) {
   .tradeoff-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .algo-academic-card {
+    padding: var(--space-12);
   }
 }
 
 .tradeoff-column {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  padding: var(--space-12) var(--space-14);
+  padding: var(--space-12) var(--space-16);
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-8);
+  min-width: 0;
 }
 
 .tradeoff-title {
@@ -133,14 +153,19 @@
 
 /* Tabel Mini Statis */
 .mini-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: #ffffff;
+  -webkit-overflow-scrolling: touch;
 }
 
 .academic-mini-table {
   width: 100%;
+  min-width: 340px;
   border-collapse: collapse;
   font-size: var(--font-size-12);
   text-align: center;

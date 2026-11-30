@@ -2,7 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-20);
+  width: 100%;
   max-width: 980px;
+  min-width: 0;
 }
 
 /* Selector Level Segmented */
@@ -12,19 +14,37 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-12);
-  padding: var(--space-10) var(--space-14);
+  padding: var(--space-12) var(--space-16);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  width: 100%;
+  min-width: 0;
+}
+
+.quest-level-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.quest-level-label {
+  font-size: var(--font-size-12);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
 }
 
 .level-buttons-group {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-4);
 }
 
 .level-btn {
-  padding: 4px var(--space-10);
+  padding: var(--space-4) var(--space-12);
   font-size: var(--font-size-12);
   font-weight: 500;
   border-radius: var(--radius);
@@ -50,8 +70,10 @@
 /* Status Telemetri Quest */
 .quest-telemetry-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: var(--space-10);
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-12);
+  width: 100%;
+  min-width: 0;
 }
 
 .quest-telemetry-cell {
@@ -62,6 +84,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .telemetry-cell-label {
@@ -96,6 +119,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .quest-question-header {
@@ -110,6 +136,7 @@
 
 .target-page-container {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12);
 }
@@ -130,24 +157,49 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
+  min-width: 0;
+}
+
+.quest-ram-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.quest-ram-title {
+  font-size: var(--font-size-12);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.quest-ram-prompt {
+  font-size: var(--font-size-12);
+  font-weight: 600;
+  color: var(--color-frame-active);
 }
 
 .quest-slots-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100px, 100%), 1fr));
   gap: var(--space-12);
+  width: 100%;
+  min-width: 0;
 }
 
 .quest-slot-btn {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: var(--color-surface-subtle);
-  padding: var(--space-10) var(--space-12);
+  padding: var(--space-12);
   display: flex;
   flex-direction: column;
   gap: 2px;
   text-align: center;
   cursor: default;
+  min-width: 0;
   transition: all var(--transition-fast);
 }
 
@@ -175,10 +227,18 @@
   color: var(--color-text);
 }
 
+.quest-upcoming-refs {
+  font-size: var(--font-size-12);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-8);
+  overflow-wrap: anywhere;
+}
+
 /* Kotak Umpan Balik Akademik */
 .quest-feedback-alert {
   border-radius: var(--radius-sm);
-  padding: var(--space-10) var(--space-14);
+  padding: var(--space-12) var(--space-16);
   font-size: var(--font-size-13);
   line-height: 1.5;
   border-left: 3px solid transparent;
@@ -206,8 +266,12 @@
 .quest-action-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-10);
+  gap: var(--space-8);
   align-items: center;
+}
+
+.quest-hint-btn {
+  margin-left: auto;
 }
 
 /* Laporan Hasil Akhir */
@@ -219,16 +283,24 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .mistakes-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
+  -webkit-overflow-scrolling: touch;
 }
 
 .mistakes-table {
   width: 100%;
+  min-width: 520px;
   border-collapse: collapse;
   font-size: var(--font-size-13);
 }
@@ -245,4 +317,24 @@
   font-size: var(--font-size-12);
   font-weight: 600;
   color: var(--color-text-secondary);
+}
+
+.quest-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+@media (max-width: 640px) {
+
+  .quest-challenge-board,
+  .evaluation-report-panel,
+  .quest-level-toolbar {
+    padding: var(--space-12);
+  }
+
+  .quest-hint-btn {
+    margin-left: 0;
+  }
 }

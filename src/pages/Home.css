@@ -2,7 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-32);
+  width: 100%;
   max-width: 960px;
+  min-width: 0;
 }
 
 /* Hero Section Akademik Informatif */
@@ -12,6 +14,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
+  min-width: 0;
 }
 
 .home-hero-badge {
@@ -24,6 +27,7 @@
   padding: 3px var(--space-8);
   border-radius: var(--radius-sm);
   width: fit-content;
+  max-width: 100%;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -55,6 +59,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-16);
+  width: 100%;
+  min-width: 0;
 }
 
 .section-label {
@@ -69,6 +75,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
+  width: 100%;
+  min-width: 0;
 }
 
 .module-item {
@@ -81,6 +89,8 @@
   align-items: flex-start;
   gap: var(--space-16);
   transition: border-color var(--transition-fast);
+  width: 100%;
+  min-width: 0;
 }
 
 .module-item:hover {
@@ -91,6 +101,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  min-width: 0;
 }
 
 .module-title {
@@ -114,10 +125,14 @@
 
 /* Tabel Spesifikasi Teknis */
 .specs-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background-color: var(--color-surface);
+  -webkit-overflow-scrolling: touch;
 }
 
 .specs-table {
@@ -128,7 +143,7 @@
 
 .specs-table th,
 .specs-table td {
-  padding: var(--space-10) var(--space-16);
+  padding: var(--space-12) var(--space-16);
   border-bottom: 1px solid var(--color-border);
   text-align: left;
 }
@@ -143,4 +158,37 @@
 .specs-table tr:last-child th,
 .specs-table tr:last-child td {
   border-bottom: none;
+}
+
+@media (max-width: 640px) {
+  .home-layout {
+    gap: var(--space-24);
+  }
+
+  .home-hero-title {
+    font-size: var(--font-size-20);
+  }
+
+  .module-item {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-12) var(--space-16);
+    gap: var(--space-12);
+  }
+
+  .specs-table tr {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .specs-table th {
+    width: 100%;
+    padding: var(--space-8) var(--space-12);
+    border-bottom: none;
+  }
+
+  .specs-table td {
+    width: 100%;
+    padding: var(--space-8) var(--space-12);
+  }
 }

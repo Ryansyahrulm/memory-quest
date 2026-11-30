@@ -19,6 +19,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 /* Tipografi Heading Akademik */
@@ -118,14 +119,18 @@ code, kbd, samp, pre, .font-mono {
 /* Kontainer Layout Aplikasi Desktop-Class */
 .app-container {
   min-height: 100vh;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 .main-content {
   flex: 1;
   width: 100%;
   max-width: 1140px;
+  min-width: 0;
   margin: 0 auto;
   padding: var(--space-24) var(--space-20);
   text-align: left;
@@ -143,8 +148,19 @@ code, kbd, samp, pre, .font-mono {
   font-weight: 600;
   color: var(--color-text);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-8);
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    padding: var(--space-16) var(--space-12);
+  }
+
+  .page-title {
+    font-size: var(--font-size-20);
+  }
 }
 
 .page-subtitle {
